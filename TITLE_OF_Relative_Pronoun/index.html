@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="관계대명사의 개념부터 활용까지 단계별로 학습하고 한 문제씩 확인하는 영어 문법 학습 자료" />
+  <title>Relative Pronouns Lab | 관계대명사 학습실</title>
+  <style>
+    :root {
+      --navy: #183153;
+      --blue: #2d6ca8;
+      --sky: #eaf4fc;
+      --pale: #f5f9fd;
+      --yellow: #ffe7a3;
+      --ink: #243447;
+      --muted: #65758a;
+      --line: #d9e4ef;
+      --green: #237a57;
+      --green-bg: #eaf7f0;
+      --red: #b64c4c;
+      --red-bg: #fff0ef;
+      --white: #ffffff;
+      --shadow: 0 14px 36px rgba(24, 49, 83, .08);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f6faff 0%, #ffffff 45%, #f8fbff 100%);
+      font-family: Cambria, Georgia, serif;
+      line-height: 1.68;
+    }
+    button { font: inherit; }
+    .app-shell { width: min(1100px, calc(100% - 32px)); margin: 0 auto; padding: 22px 0 56px; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; }
+    .brand { display:flex; align-items:center; gap:11px; color:var(--navy); font-family:"Comic Sans MS", "Trebuchet MS", sans-serif; font-weight:800; letter-spacing:.2px; }
+    .brand-mark { width:40px; height:40px; display:grid; place-items:center; border-radius:13px; color:#fff; background:var(--navy); box-shadow:0 7px 16px rgba(24,49,83,.18); }
+    .brand small { display:block; color:var(--muted); font-family:Cambria, Georgia, serif; font-size:11px; font-weight:600; letter-spacing:1.5px; }
+    .top-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .ghost-btn, .primary-btn, .secondary-btn { border:0; border-radius:13px; padding:11px 16px; cursor:pointer; transition:.18s ease; }
+    .ghost-btn { color:var(--navy); background:#edf4fa; }
+    .ghost-btn:hover { background:#dcebf8; }
+    .primary-btn { color:#fff; background:var(--blue); font-weight:700; box-shadow:0 7px 15px rgba(45,108,168,.18); }
+    .primary-btn:hover { background:#245b90; transform:translateY(-1px); }
+    .secondary-btn { color:var(--navy); background:#fff; border:1px solid var(--line); font-weight:700; }
+    .secondary-btn:hover { background:var(--pale); }
+    button:focus-visible { outline:3px solid #f0bd48; outline-offset:3px; }
+    .screen { display:none; animation:fadeIn .28s ease; }
+    .screen.active { display:block; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+    .hero {
+      position:relative; overflow:hidden; padding:clamp(28px, 6vw, 64px); border-radius:30px;
+      background:linear-gradient(125deg, #173153 0%, #285d91 64%, #4c8bb8 100%); color:#fff; box-shadow:var(--shadow);
+      min-height:380px; display:flex; align-items:center;
+    }
+    .hero::before, .hero::after { content:""; position:absolute; border:1px solid rgba(255,255,255,.16); border-radius:50%; pointer-events:none; }
+    .hero::before { width:340px; height:340px; right:-70px; top:-100px; }
+    .hero::after { width:230px; height:230px; right:20px; bottom:-145px; }
+    .hero-content { position:relative; z-index:1; max-width:660px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:99px; color:#15304e; background:var(--yellow); font:700 12px "Comic Sans MS", "Trebuchet MS", sans-serif; letter-spacing:.7px; }
+    h1 { margin:18px 0 10px; font-size:clamp(38px, 7vw, 66px); line-height:1.05; letter-spacing:-1.4px; }
+    .hero h1 span { color:#ffe6a0; }
+    .hero p { max-width:570px; color:#e8f2fb; font-size:18px; margin:0 0 24px; }
+    .hero-meta { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 27px; }
+    .hero-meta span { border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); border-radius:10px; padding:7px 11px; font-size:13px; }
+    .hero .primary-btn { background:var(--yellow); color:#24364d; padding:14px 22px; }
+    .hero .primary-btn:hover { background:#ffdc7e; }
+    .hero-art { position:absolute; right:8%; top:50%; transform:translateY(-50%); width:260px; opacity:.95; }
+    .hero-art svg { width:100%; height:auto; }
+    .section-heading { margin:0 0 7px; color:var(--navy); font-size:clamp(25px, 4vw, 34px); line-height:1.2; }
+    .section-sub { margin:0; color:var(--muted); }
+    .intro-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:22px; }
+    .mini-card { padding:20px; background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:0 5px 18px rgba(24,49,83,.035); }
+    .mini-icon { width:39px; height:39px; display:grid; place-items:center; border-radius:12px; background:var(--sky); color:var(--blue); font-size:20px; margin-bottom:10px; }
+    .mini-card strong { display:block; color:var(--navy); margin-bottom:3px; }
+    .mini-card p { margin:0; color:var(--muted); font-size:14px; }
+    .content-header { display:flex; justify-content:space-between; align-items:flex-end; gap:15px; margin:22px 0 18px; }
+    .progress-wrap { min-width:180px; max-width:270px; width:30%; }
+    .progress-label { display:flex; justify-content:space-between; color:var(--muted); font:600 12px "Comic Sans MS", "Trebuchet MS", sans-serif; margin-bottom:6px; }
+    .progress-track { height:8px; border-radius:99px; background:#e7eef5; overflow:hidden; }
+    .progress-fill { width:0; height:100%; background:linear-gradient(90deg, #4a8fc2, #85b7dc); border-radius:inherit; transition:width .3s ease; }
+    .study-layout { display:grid; grid-template-columns:245px minmax(0, 1fr); gap:18px; align-items:start; }
+    .module-sidebar { position:sticky; top:14px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:12px; box-shadow:0 7px 20px rgba(24,49,83,.04); }
+    .sidebar-title { padding:8px 10px 10px; color:var(--muted); font:700 11px "Comic Sans MS", "Trebuchet MS", sans-serif; letter-spacing:1.2px; }
+    .module-nav { width:100%; display:flex; align-items:center; gap:10px; border:0; background:transparent; text-align:left; color:#52647a; cursor:pointer; border-radius:12px; padding:10px; font-size:13px; line-height:1.35; }
+    .module-nav:hover { background:var(--pale); }
+    .module-nav.active { background:var(--sky); color:var(--navy); font-weight:700; }
+    .module-nav.done .module-number { background:var(--green); color:#fff; }
+    .module-number { width:25px; height:25px; flex:0 0 25px; border-radius:9px; display:grid; place-items:center; background:#f0f4f8; color:#5d7085; font:700 12px "Comic Sans MS", sans-serif; }
+    .module-panel { background:#fff; border:1px solid var(--line); border-radius:22px; padding:clamp(20px, 4vw, 34px); box-shadow:var(--shadow); min-height:570px; }
+    .module-kicker { color:var(--blue); font:700 12px "Comic Sans MS", sans-serif; letter-spacing:1.1px; text-transform:uppercase; }
+    .module-panel h2 { color:var(--navy); font-size:clamp(27px, 4vw, 36px); line-height:1.23; margin:8px 0 10px; }
+    .module-lead { margin:0 0 22px; color:#52647a; font-size:16px; }
+    .concept-block { padding:18px 20px; border-radius:16px; background:var(--pale); border:1px solid #e3edf6; margin:14px 0; }
+    .concept-block h3 { margin:0 0 8px; color:var(--navy); font-size:18px; }
+    .concept-block p { margin:5px 0; }
+    .concept-block ul { margin:8px 0 0; padding-left:21px; }
+    .concept-block li { margin:4px 0; }
+    .example { padding:13px 15px; margin:10px 0; border-left:4px solid #79acd2; border-radius:0 12px 12px 0; background:#f9fcff; }
+    .example .en { font-size:17px; color:#173153; font-weight:700; }
+    .example .ko { color:#65758a; font-size:14px; margin-top:2px; }
+    .hl { color:#1c70ac; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px; }
+    .warning { padding:14px 16px; border:1px solid #f0d99c; background:#fff9e9; border-radius:14px; margin:14px 0; }
+    .warning strong { color:#7a5812; }
+    .tip { display:flex; gap:12px; align-items:flex-start; padding:14px 16px; background:#eef7ff; border-radius:14px; color:#315b7c; margin:14px 0; }
+    .tip b { color:var(--navy); }
+    .table-wrap { overflow-x:auto; margin:15px 0; border-radius:14px; border:1px solid var(--line); }
+    table { width:100%; border-collapse:collapse; min-width:510px; font-size:14px; }
+    th, td { text-align:left; padding:11px 13px; border-bottom:1px solid var(--line); }
+    th { background:#edf5fb; color:var(--navy); font-weight:700; }
+    tr:last-child td { border-bottom:0; }
+    .diagram { padding:17px; background:#f7fbff; border:1px dashed #b8cfe2; border-radius:16px; margin:16px 0; }
+    .diagram-title { color:var(--muted); font:700 11px "Comic Sans MS", sans-serif; letter-spacing:1px; margin-bottom:10px; }
+    .sentence-flow { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; }
+    .flow-chip { padding:8px 12px; background:#fff; border:1px solid #ccdeed; color:var(--navy); border-radius:10px; font-weight:700; }
+    .flow-chip.accent { background:#fff2c9; border-color:#f0d889; }
+    .flow-arrow { color:#7d9ab4; font-weight:800; }
+    .module-footer { display:flex; justify-content:space-between; gap:10px; align-items:center; border-top:1px solid var(--line); padding-top:20px; margin-top:26px; }
+    .module-footer .right { display:flex; gap:8px; }
+    .quiz-card { background:#fff; border:1px solid var(--line); border-radius:22px; padding:clamp(21px, 4vw, 36px); box-shadow:var(--shadow); max-width:850px; margin:0 auto; }
+    .quiz-topline { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font:700 12px "Comic Sans MS", sans-serif; letter-spacing:.6px; }
+    .quiz-tag { padding:6px 10px; border-radius:99px; background:var(--sky); color:var(--blue); }
+    .quiz-card h2 { margin:18px 0 8px; color:var(--navy); font-size:clamp(22px, 4vw, 30px); line-height:1.4; }
+    .question-instruction { color:var(--muted); font-size:14px; margin:0 0 20px; }
+    .question-sentence { padding:18px; border-radius:15px; background:#f3f8fc; border:1px solid #e2edf6; font-size:clamp(18px, 3vw, 22px); color:#183153; line-height:1.55; margin:16px 0 20px; }
+    .options { display:grid; gap:10px; }
+    .option { width:100%; display:flex; align-items:center; gap:13px; padding:13px 15px; text-align:left; cursor:pointer; border:1.5px solid var(--line); background:#fff; border-radius:14px; color:var(--ink); transition:.15s ease; }
+    .option:hover { border-color:#90b9d8; background:#f8fbfe; }
+    .option.selected { border-color:var(--blue); background:#edf6fd; box-shadow:0 0 0 2px rgba(45,108,168,.08); }
+    .option.correct { border-color:#6bb392; background:var(--green-bg); }
+    .option.incorrect { border-color:#df8f8b; background:var(--red-bg); }
+    .option-key { width:30px; height:30px; flex:0 0 30px; display:grid; place-items:center; border-radius:9px; background:#eff4f8; color:#58708a; font:700 13px "Comic Sans MS", sans-serif; }
+    .option.selected .option-key { background:var(--blue); color:#fff; }
+    .option.correct .option-key { background:var(--green); color:#fff; }
+    .option.incorrect .option-key { background:var(--red); color:#fff; }
+    .option[disabled] { cursor:default; }
+    .hint-toggle { margin-top:14px; border:0; background:transparent; padding:6px 0; color:var(--blue); cursor:pointer; font-size:14px; text-decoration:underline; text-underline-offset:3px; }
+    .hint-box { display:none; margin-top:8px; background:#fff9e9; border:1px solid #f0dfb0; border-radius:12px; padding:11px 14px; color:#725b22; font-size:14px; }
+    .hint-box.show { display:block; }
+    .quiz-actions { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:23px; }
+    .quiz-actions .primary-btn:disabled { opacity:.45; cursor:not-allowed; box-shadow:none; }
+    .feedback { display:none; margin-top:20px; padding:18px; border-radius:16px; border:1px solid var(--line); }
+    .feedback.show { display:block; animation:fadeIn .25s ease; }
+    .feedback.good { background:var(--green-bg); border-color:#c8e8d7; }
+    .feedback.bad { background:var(--red-bg); border-color:#f0d0ce; }
+    .feedback-title { font:800 18px "Comic Sans MS", sans-serif; margin-bottom:5px; color:var(--navy); }
+    .feedback p { margin:6px 0; }
+    .answer-line { padding:9px 12px; background:rgba(255,255,255,.72); border-radius:10px; margin:10px 0; }
+    .related-concept { margin-top:12px; padding-top:12px; border-top:1px solid rgba(24,49,83,.12); font-size:14px; }
+    .related-concept strong { color:var(--navy); }
+    .result-hero { text-align:center; padding:36px 20px; border-radius:24px; background:linear-gradient(135deg, #173153, #3979ac); color:#fff; box-shadow:var(--shadow); }
+    .result-hero .score-circle { width:128px; height:128px; border:7px solid rgba(255,255,255,.35); border-right-color:#ffe7a3; border-top-color:#ffe7a3; border-radius:50%; display:grid; place-items:center; margin:20px auto 12px; font:800 32px "Comic Sans MS", sans-serif; }
+    .result-hero h2 { margin:0; font-size:32px; }
+    .result-hero p { color:#e4f0fb; margin:6px 0; }
+    .result-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0; }
+    .result-stat { text-align:center; padding:17px; background:#fff; border:1px solid var(--line); border-radius:16px; }
+    .result-stat strong { display:block; color:var(--navy); font:800 25px "Comic Sans MS", sans-serif; }
+    .result-stat span { color:var(--muted); font-size:13px; }
+    .review-box { background:#fff; border:1px solid var(--line); border-radius:18px; padding:21px; margin:16px 0; }
+    .review-box h3 { margin:0 0 9px; color:var(--navy); }
+    .review-list { display:grid; gap:9px; margin-top:12px; }
+    .review-item { display:flex; justify-content:space-between; gap:12px; align-items:center; border-radius:12px; padding:11px 13px; background:#f5f9fc; font-size:14px; }
+    .review-item button { padding:6px 10px; border:0; border-radius:9px; background:#e4eff8; color:var(--blue); cursor:pointer; font-size:12px; font-weight:700; }
+    .result-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:22px 0; }
+    .fineprint { text-align:center; color:#7b8a9b; font-size:12px; margin-top:22px; }
+    .toast { position:fixed; left:50%; bottom:20px; transform:translate(-50%, 20px); opacity:0; pointer-events:none; background:#183153; color:#fff; padding:10px 16px; border-radius:99px; font-size:13px; transition:.2s; z-index:10; }
+    .toast.show { opacity:1; transform:translate(-50%, 0); }
+    @media (max-width:820px) {
+      .hero-art { right:-15px; width:205px; opacity:.35; }
+      .study-layout { grid-template-columns:1fr; }
+      .module-sidebar { position:static; display:flex; overflow-x:auto; gap:4px; padding:8px; }
+      .sidebar-title { display:none; }
+      .module-nav { min-width:168px; }
+      .module-panel { min-height:0; }
+    }
+    @media (max-width:600px) {
+      .app-shell { width:min(100% - 20px, 1100px); padding-top:12px; }
+      .topbar { align-items:flex-start; }
+      .brand { font-size:13px; }
+      .brand-mark { width:35px; height:35px; }
+      .top-actions .ghost-btn { padding:8px 10px; font-size:12px; }
+      .hero { min-height:390px; padding:28px 22px; }
+      .hero p { font-size:16px; }
+      .hero-art { top:auto; bottom:-2px; right:0; width:155px; opacity:.23; transform:none; }
+      .intro-grid { grid-template-columns:1fr; }
+      .content-header { display:block; }
+      .progress-wrap { margin-top:14px; width:100%; max-width:none; }
+      .module-footer { align-items:stretch; flex-direction:column; }
+      .module-footer .right { justify-content:flex-end; }
+      .quiz-actions { align-items:stretch; flex-direction:column; }
+      .quiz-actions button { width:100%; }
+      .result-grid { grid-template-columns:1fr 1fr; }
+      .result-grid .result-stat:last-child { grid-column:1 / -1; }
+      .review-item { align-items:flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">R<span style="color:#ffe7a3">P</span></div><div>GRAMMAR STUDIO<small>ENGLISH LEARNING LAB</small></div></div>
+      <div class="top-actions">
+        <button class="ghost-btn" id="goStudyTop" type="button">개념 학습</button>
+        <button class="ghost-btn" id="goQuizTop" type="button">퀴즈</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="coverScreen" class="screen active">
+        <div class="hero">
+          <div class="hero-content">
+            <span class="eyebrow">GRAMMAR GUIDE · LEVEL UP</span>
+            <h1>Relative<br/><span>Pronouns</span></h1>
+            <p>관계대명사, 이제 감으로 고르지 말자. 핵심 개념을 차근차근 익히고 문장 속에서 직접 활용해 보는 학습 코스.</p>
+            <div class="hero-meta"><span>📘 10개 개념 파트</span><span>✏️ 26문항 단계별 퀴즈</span><span>💡 즉시 해설 & 피드백</span></div>
+            <button class="primary-btn" id="startLearning" type="button">학습 시작하기 →</button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 280 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="31" y="31" width="177" height="193" rx="18" fill="#F8FBFF"/>
+              <rect x="47" y="49" width="145" height="8" rx="4" fill="#AFCDE5"/>
+              <rect x="47" y="72" width="112" height="8" rx="4" fill="#D0E2F1"/>
+              <rect x="47" y="99" width="142" height="44" rx="9" fill="#EAF4FC"/>
+              <rect x="58" y="111" width="48" height="7" rx="3.5" fill="#2D6CA8"/>
+              <rect x="113" y="111" width="64" height="7" rx="3.5" fill="#AFCDE5"/>
+              <rect x="58" y="125" width="105" height="6" rx="3" fill="#AFCDE5"/>
+              <rect x="47" y="157" width="142" height="7" rx="3.5" fill="#D0E2F1"/>
+              <rect x="47" y="174" width="105" height="7" rx="3.5" fill="#D0E2F1"/>
+              <circle cx="217" cy="48" r="27" fill="#FFE7A3"/>
+              <path d="M208 48L215 55L228 40" stroke="#183153" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M198 187C211 170 235 171 246 187" stroke="#FFE7A3" stroke-width="8" stroke-linecap="round"/>
+              <path d="M207 206L222 190L237 206" stroke="#FFE7A3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="intro-grid">
+          <div class="mini-card"><div class="mini-icon">01</div><strong>짧게 나눠 배우기</strong><p>한 번에 많은 내용을 외우기보다 10개의 파트로 나눠 핵심을 익혀요.</p></div>
+          <div class="mini-card"><div class="mini-icon">02</div><strong>문장으로 이해하기</strong><p>영어 예문과 구조를 함께 보며 관계대명사가 문장 안에서 하는 일을 파악해요.</p></div>
+          <div class="mini-card"><div class="mini-icon">03</div><strong>바로 확인하고 복습하기</strong><p>한 문제씩 답을 확인하고, 틀린 문제와 연결된 개념을 다시 살펴봐요.</p></div>
+        </div>
+        <p class="fineprint">학습 권장 순서: 개념 파트 1–10 → 퀴즈 26문항 → 최종 피드백</p>
+      </section>
+
+      <section id="studyScreen" class="screen">
+        <div class="content-header">
+          <div><h2 class="section-heading">개념 정리</h2><p class="section-sub">각 파트를 읽고 핵심을 이해한 뒤 다음 파트로 이동하세요.</p></div>
+          <div class="progress-wrap"><div class="progress-label"><span>개념 학습 진행률</span><span id="moduleProgressText">1 / 10</span></div><div class="progress-track"><div class="progress-fill" id="moduleProgress" style="width:10%"></div></div></div>
+        </div>
+        <div class="study-layout">
+          <aside class="module-sidebar" id="moduleSidebar"><div class="sidebar-title">LEARNING MODULES</div></aside>
+          <article class="module-panel" id="modulePanel" aria-live="polite"></article>
+        </div>
+      </section>
+
+      <section id="quizScreen" class="screen">
+        <div class="content-header">
+          <div><h2 class="section-heading">한 문제씩 확인하기</h2><p class="section-sub">정답을 제출하면 바로 해설과 관련 개념이 열립니다.</p></div>
+          <div class="progress-wrap"><div class="progress-label"><span>퀴즈 진행률</span><span id="quizProgressText">1 / 26</span></div><div class="progress-track"><div class="progress-fill" id="quizProgress" style="width:4.2%"></div></div></div>
+        </div>
+        <div class="quiz-card" id="quizCard" aria-live="polite"></div>
+      </section>
+
+      <section id="resultScreen" class="screen">
+        <div class="result-hero">
+          <span class="eyebrow">YOUR LEARNING REPORT</span>
+          <div class="score-circle" id="scoreCircle">0%</div>
+          <h2 id="resultTitle">학습 완료!</h2>
+          <p id="resultMessage">관계대명사 학습을 마쳤어요.</p>
+        </div>
+        <div class="result-grid">
+          <div class="result-stat"><strong id="correctStat">0</strong><span>맞힌 문제</span></div>
+          <div class="result-stat"><strong id="wrongStat">0</strong><span>다시 볼 문제</span></div>
+          <div class="result-stat"><strong id="totalStat">26</strong><span>전체 문항</span></div>
+        </div>
+        <div class="review-box">
+          <h3>📌 다음 학습 가이드</h3>
+          <p id="studyFeedback" style="margin:0;color:#5e7084"></p>
+          <div id="weakConcepts" class="review-list"></div>
+        </div>
+        <div class="review-box">
+          <h3>틀린 문제 다시 보기</h3>
+          <p style="margin:0;color:#65758a;font-size:14px">문항을 선택하면 해당 문제의 정답과 해설을 다시 확인할 수 있어요.</p>
+          <div id="wrongReview" class="review-list"></div>
+        </div>
+        <div class="result-actions">
+          <button class="primary-btn" id="retryWrong" type="button">오답만 다시 풀기</button>
+          <button class="secondary-btn" id="restartAll" type="button">전체 퀴즈 다시 풀기</button>
+          <button class="secondary-btn" id="backToConcepts" type="button">개념 다시 보기</button>
+        </div>
+        <p class="fineprint">학습 결과는 현재 브라우저 화면에서만 관리되며 별도의 서버로 전송되지 않습니다.</p>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // ------------------------------------------------------------
+    // 관계대명사 개념 학습 데이터: 파트별로 짧게 나누어 구성했습니다.
+    // ------------------------------------------------------------
+    const modules = [
+      {
+        title: "관계대명사란?",
+        subtitle: "두 문장을 연결하고, 앞에 나온 명사를 설명해 주는 말",
+        blocks: `
+          <div class="concept-block"><h3>1. 관계대명사의 정의</h3><p>관계대명사(relative pronoun)는 <b>앞에 나온 명사(선행사)를 뒤에서 설명하는 절</b>을 이끌면서, 그 절 안에서 주어·목적어·소유격의 역할도 하는 말이에요.</p><p>쉽게 말해, 두 문장에 반복되는 명사를 한 번만 쓰도록 연결하고, 그 명사가 어떤 사람이나 사물인지 더 자세히 알려 줍니다.</p></div>
+          <div class="example"><div class="en">I know a girl. <span class="hl">She</span> speaks French.</div><div class="ko">나는 한 소녀를 알아요. 그녀는 프랑스어를 해요.</div></div>
+          <div class="diagram"><div class="diagram-title">두 문장을 하나로 연결하면</div><div class="sentence-flow"><span class="flow-chip">I know a girl</span><span class="flow-arrow">+</span><span class="flow-chip accent">who speaks French</span></div><div style="text-align:center;color:#65758a;font-size:13px;margin-top:10px">I know a girl <b>who speaks French.</b><br/>나는 프랑스어를 하는 소녀를 알아요.</div></div>
+          <div class="concept-block"><h3>2. 꼭 알아야 할 용어</h3><ul><li><b>선행사(antecedent)</b>: 관계대명사 앞에서 설명을 받는 명사. 위 문장에서는 <i>a girl</i>.</li><li><b>관계대명사(relative pronoun)</b>: 선행사를 설명하는 절을 이끄는 말. 위 문장에서는 <i>who</i>.</li><li><b>관계대명사절(relative clause)</b>: 관계대명사부터 시작해 선행사를 설명하는 부분. 위 문장에서는 <i>who speaks French</i>.</li></ul></div>
+          <div class="tip"><span>💡</span><div><b>기억할 것</b><br/>관계대명사는 단순히 문장을 이어 주기만 하지 않아요. 관계대명사절 안에서 반드시 문장 성분(주어·목적어·소유격) 역할을 한다는 점이 핵심입니다.</div></div>
+        `
+      },
+      {
+        title: "관계대명사의 종류",
+        subtitle: "선행사가 사람인지 사물인지, 절 안에서 어떤 역할을 하는지 확인해요.",
+        blocks: `
+          <div class="concept-block"><h3>1. 기본 관계대명사 한눈에 보기</h3><p>관계대명사는 선행사의 종류와 관계대명사절 안에서의 역할에 따라 선택해요.</p></div>
+          <div class="table-wrap"><table><thead><tr><th>관계대명사</th><th>선행사</th><th>절 안의 역할</th><th>예문</th></tr></thead><tbody>
+          <tr><td><b>who</b></td><td>사람</td><td>주격</td><td>The boy <b>who</b> runs...</td></tr>
+          <tr><td><b>whom</b></td><td>사람</td><td>목적격</td><td>The man <b>whom</b> I met...</td></tr>
+          <tr><td><b>whose</b></td><td>사람·사물</td><td>소유격</td><td>The girl <b>whose</b> bag...</td></tr>
+          <tr><td><b>which</b></td><td>사물·동물</td><td>주격·목적격</td><td>The book <b>which</b> I bought...</td></tr>
+          <tr><td><b>that</b></td><td>사람·사물·동물</td><td>주격·목적격</td><td>The movie <b>that</b> I like...</td></tr>
+          <tr><td><b>what</b></td><td>선행사를 포함</td><td>주격·목적격 등</td><td><b>What</b> I need...</td></tr>
+          </tbody></table></div>
+          <div class="warning"><strong>주의:</strong> who와 whom은 사람을 가리키고, which는 주로 사물이나 동물을 가리켜요. 반면 that은 제한적 용법에서 사람·사물 모두에 사용할 수 있습니다. 다만 that을 쓸 수 없는 자리도 있으니 뒤에서 꼭 확인하세요.</div>
+          <div class="example"><div class="en">The woman <span class="hl">who</span> lives next door is a doctor.</div><div class="ko">옆집에 사는 여성은 의사예요. (사람 + 주격)</div></div>
+          <div class="example"><div class="en">The camera <span class="hl">which</span> I bought is expensive.</div><div class="ko">내가 산 카메라는 비싸요. (사물 + 목적격)</div></div>
+          <div class="example"><div class="en">I met a student <span class="hl">whose</span> father is a pilot.</div><div class="ko">나는 아버지가 조종사인 학생을 만났어요. (소유격)</div></div>
+        `
+      },
+      {
+        title: "주격·목적격·소유격 구별",
+        subtitle: "관계대명사 뒤의 문장 구조에서 빈자리가 무엇인지 찾아보세요.",
+        blocks: `
+          <div class="concept-block"><h3>1. 주격: 관계대명사가 주어 역할</h3><p>관계대명사 뒤에 동사가 바로 이어지는 경우가 많아요. 관계대명사가 그 동작을 하는 주체이기 때문입니다.</p></div>
+          <div class="example"><div class="en">The woman <span class="hl">who</span> <b>works</b> here is kind.</div><div class="ko">여기서 일하는 여성은 친절해요. → who가 works의 주어</div></div>
+          <div class="concept-block"><h3>2. 목적격: 관계대명사가 목적어 역할</h3><p>관계대명사 뒤에 <b>주어 + 동사</b>가 갖춰져 있고, 그 동사의 목적어 자리가 비어 있어요.</p></div>
+          <div class="example"><div class="en">The woman <span class="hl">whom</span> I <b>met</b> was kind.</div><div class="ko">내가 만난 여성은 친절했어요. → I met (her). whom은 met의 목적어</div></div>
+          <div class="concept-block"><h3>3. 소유격: whose + 명사</h3><p>whose는 '~의'라는 소유 관계를 나타내며, <b>whose 뒤에는 명사</b>가 옵니다. 사람뿐 아니라 사물을 선행사로 쓸 수도 있어요.</p></div>
+          <div class="example"><div class="en">I know a house <span class="hl">whose roof</span> is red.</div><div class="ko">나는 지붕이 빨간 집을 알아요. → whose + roof(명사)</div></div>
+          <div class="tip"><span>🧭</span><div><b>빠른 판별법</b><br/>① 관계대명사 뒤에 동사만 바로 이어지면 주격인지 확인하기<br/>② 관계대명사 뒤에 주어+동사가 있으면 목적격인지 확인하기<br/>③ 관계대명사 뒤에 명사가 바로 오면 whose인지 확인하기</div></div>
+          <div class="warning"><strong>중요:</strong> 뒤에 동사가 있다고 무조건 주격인 것은 아니에요. 관계대명사 뒤의 절 전체 구조를 살펴서 주어·목적어 중 어떤 자리가 비어 있는지 확인해야 합니다.</div>
+        `
+      },
+      {
+        title: "who·whom·which·that 선택",
+        subtitle: "선행사를 확인한 다음, 관계대명사를 사용할 수 있는 자리인지 판단해요.",
+        blocks: `
+          <div class="concept-block"><h3>1. 사람을 설명할 때</h3><ul><li><b>주격:</b> who 또는 that</li><li><b>목적격:</b> whom, who 또는 that (제한적 용법에서)</li><li><b>소유격:</b> whose</li></ul></div>
+          <div class="example"><div class="en">The student <span class="hl">who / that</span> won the contest is my friend.</div><div class="ko">대회에서 우승한 학생은 내 친구예요.</div></div>
+          <div class="example"><div class="en">The student <span class="hl">whom / who / that</span> I called is my friend.</div><div class="ko">내가 전화한 학생은 내 친구예요. (whom은 격식을 갖춘 표현)</div></div>
+          <div class="concept-block"><h3>2. 사물·동물을 설명할 때</h3><ul><li><b>주격·목적격:</b> which 또는 that (제한적 용법에서)</li><li><b>소유격:</b> whose를 사물에도 사용할 수 있음</li></ul></div>
+          <div class="example"><div class="en">The dog <span class="hl">that / which</span> follows me is cute.</div><div class="ko">나를 따라오는 개는 귀여워요.</div></div>
+          <div class="warning"><strong>that을 피해야 하는 대표적인 자리</strong><ul><li>콤마(,) 뒤의 계속적 용법: My uncle, <b>who</b> lives in Seoul, is a chef.</li><li>전치사 바로 뒤: the person to <b>whom</b> I spoke (to that 아님)</li></ul></div>
+          <div class="concept-block"><h3>3. that을 특히 선호하는 경우</h3><p>아래와 같은 표현 뒤에서는 that을 자주 사용합니다. 이때 that이 유일하게 가능한 경우라고 단정하기보다는, 자연스럽고 흔한 선택으로 기억하세요.</p><ul><li><b>all, everything, something, anything, nothing</b> 등 포괄적·부정 대명사: Everything <b>that</b> I need is here.</li><li><b>최상급·서수·the only</b> 등이 선행사를 한정할 때: This is the best movie <b>that</b> I have seen.</li><li><b>사람과 사물이 함께</b> 선행사로 올 때: The people and things <b>that</b> matter most...</li></ul></div>
+          <div class="tip"><span>✍️</span><div><b>격식과 일상 표현</b><br/>사람을 목적어로 설명할 때 whom은 격식 있는 문어체에서 자주 쓰여요. 일상 회화에서는 who나 that을 쓰거나 목적격 관계대명사를 생략하는 경우도 많습니다.</div></div>
+        `
+      },
+      {
+        title: "제한적 용법과 계속적 용법",
+        subtitle: "콤마 하나가 문장의 의미를 바꿀 수 있어요.",
+        blocks: `
+          <div class="concept-block"><h3>1. 제한적 용법 (Restrictive)</h3><p>선행사가 누구인지 또는 무엇인지 <b>구별하는 데 꼭 필요한 정보</b>를 제공합니다. 일반적으로 콤마를 사용하지 않아요.</p></div>
+          <div class="example"><div class="en">Students <span class="hl">who study hard</span> usually improve.</div><div class="ko">열심히 공부하는 학생들은 대체로 실력이 향상돼요. (어떤 학생들인지 범위를 좁혀 줌)</div></div>
+          <div class="concept-block"><h3>2. 계속적 용법 (Non-restrictive)</h3><p>선행사가 이미 누구인지 또는 무엇인지 분명한 상태에서 <b>추가 정보를 덧붙입니다</b>. 관계대명사절 앞뒤에 콤마를 사용해요.</p></div>
+          <div class="example"><div class="en">My brother, <span class="hl">who lives in Busan</span>, is a teacher.</div><div class="ko">내 남동생은 부산에 사는데, 교사예요. (이미 정해진 남동생에 대한 추가 정보)</div></div>
+          <div class="table-wrap"><table><thead><tr><th>구분</th><th>제한적 용법</th><th>계속적 용법</th></tr></thead><tbody><tr><td>정보 역할</td><td>선행사를 구별하는 필수 정보</td><td>부가적인 설명</td></tr><tr><td>콤마</td><td>보통 사용하지 않음</td><td>사용함</td></tr><tr><td>that</td><td>사용 가능</td><td>사용 불가</td></tr><tr><td>관계대명사 생략</td><td>목적격은 가능</td><td>불가</td></tr></tbody></table></div>
+          <div class="warning"><strong>뜻의 차이를 비교해 보세요.</strong><br/>My sisters who live in Canada are artists. = 캐나다에 사는 (여러 자매 중) 자매들은 예술가예요.<br/>My sisters, who live in Canada, are artists. = 내 자매들은 모두 캐나다에 살고, 예술가예요. (추가 설명)</div>
+        `
+      },
+      {
+        title: "관계대명사의 생략",
+        subtitle: "목적격은 생략할 수 있지만, 주격은 생략할 수 없어요.",
+        blocks: `
+          <div class="concept-block"><h3>1. 목적격 관계대명사: 생략 가능</h3><p>제한적 용법에서 목적격 관계대명사(who(m), which, that)는 생략할 수 있어요. 뒤에 주어와 동사가 이미 있는 구조인지 확인하세요.</p></div>
+          <div class="example"><div class="en">The song <span class="hl">(that)</span> I like is popular.</div><div class="ko">내가 좋아하는 노래는 인기가 있어요. → that 생략 가능</div></div>
+          <div class="example"><div class="en">The person <span class="hl">(whom)</span> we invited arrived early.</div><div class="ko">우리가 초대한 사람이 일찍 도착했어요. → whom 생략 가능</div></div>
+          <div class="concept-block"><h3>2. 주격 관계대명사: 생략 불가</h3><p>주격 관계대명사는 관계대명사절의 주어이므로 생략하면 누가 동작을 하는지 알 수 없게 됩니다.</p></div>
+          <div class="example"><div class="en">The girl <span class="hl">who</span> sings well is my cousin.</div><div class="ko">노래를 잘하는 소녀는 내 사촌이에요. → who 생략 불가</div></div>
+          <div class="warning"><strong>생략할 수 없는 경우</strong><ul><li>주격 관계대명사</li><li>콤마를 사용하는 계속적 용법의 관계대명사</li><li>전치사 바로 뒤에 놓인 관계대명사: the person to <b>whom</b> I spoke</li></ul></div>
+          <div class="tip"><span>🔎</span><div><b>판별 포인트</b><br/>관계대명사 뒤에 주어가 따로 있나요? 그렇다면 목적격일 가능성이 높고 생략할 수 있는지 확인해 보세요. 관계대명사 뒤에 바로 동사가 오며 관계대명사가 주어라면 생략할 수 없습니다.</div></div>
+        `
+      },
+      {
+        title: "전치사 + 관계대명사",
+        subtitle: "전치사를 어디에 두느냐에 따라 더 격식 있는 표현을 만들 수 있어요.",
+        blocks: `
+          <div class="concept-block"><h3>1. 전치사를 관계대명사 앞으로</h3><p>전치사를 관계대명사 바로 앞에 놓으면 격식 있는 표현이 됩니다. 사람은 <b>전치사 + whom</b>, 사물은 <b>전치사 + which</b>를 사용해요.</p></div>
+          <div class="example"><div class="en">The colleague <span class="hl">with whom</span> I worked was helpful.</div><div class="ko">내가 함께 일했던 동료는 도움이 되었어요.</div></div>
+          <div class="example"><div class="en">The topic <span class="hl">about which</span> we talked was interesting.</div><div class="ko">우리가 이야기했던 주제는 흥미로웠어요.</div></div>
+          <div class="concept-block"><h3>2. 전치사를 문장 뒤에 두기</h3><p>일상적인 표현에서는 전치사를 관계대명사절 끝에 둘 수 있어요. 이때 사람은 who/whom/that, 사물은 which/that을 쓰거나 목적격 관계대명사를 생략할 수 있습니다.</p></div>
+          <div class="example"><div class="en">The colleague <span class="hl">who / that</span> I worked with was helpful.</div><div class="ko">일상적인 어순. whom을 쓸 수도 있고, 관계대명사를 생략해도 됩니다.</div></div>
+          <div class="warning"><strong>꼭 기억하세요.</strong><br/>전치사를 관계대명사 앞에 놓으면 that을 쓸 수 없고, 관계대명사도 생략할 수 없습니다.<br/>✔ the person <b>to whom</b> I spoke<br/>✘ the person <b>to that</b> I spoke</div>
+        `
+      },
+      {
+        title: "what과 복합관계대명사",
+        subtitle: "선행사를 포함하거나 의미를 확장하는 표현도 알아봐요.",
+        blocks: `
+          <div class="concept-block"><h3>1. what = the thing(s) that</h3><p>what은 그 자체에 선행사 의미가 포함되어 있어요. 보통 '~하는 것'으로 해석하며, what 앞에 별도의 선행사를 쓰지 않습니다.</p></div>
+          <div class="example"><div class="en"><span class="hl">What</span> I need is a little rest.</div><div class="ko">내가 필요한 것은 약간의 휴식이에요. = The thing that I need...</div></div>
+          <div class="warning"><strong>what과 which의 차이</strong><br/>I like <b>what</b> you made. (네가 만든 것)<br/>I like the cake <b>which</b> you made. (네가 만든 케이크)<br/>what 앞에는 별도의 선행사(the cake 등)를 두지 않아요.</div>
+          <div class="concept-block"><h3>2. 복합관계대명사</h3><p>관계대명사에 -ever가 붙은 표현으로, 선행사를 따로 쓰지 않고 사람이나 사물을 포괄적으로 가리킵니다.</p></div>
+          <div class="table-wrap"><table><thead><tr><th>표현</th><th>주요 의미</th><th>예문</th></tr></thead><tbody>
+          <tr><td><b>whoever</b></td><td>누구든지, ~하는 사람은 누구나</td><td>Whoever calls, tell me.</td></tr>
+          <tr><td><b>whomever</b></td><td>누구든지 (목적격)</td><td>Invite whomever you like.</td></tr>
+          <tr><td><b>whatever</b></td><td>무엇이든지, ~하는 것은 무엇이나</td><td>Take whatever you need.</td></tr>
+          <tr><td><b>whichever</b></td><td>어느 것이든지 (정해진 범위에서)</td><td>Choose whichever you prefer.</td></tr>
+          </tbody></table></div>
+          <div class="tip"><span>📎</span><div><b>whosever</b>도 소유를 나타내는 복합관계대명사로 쓰일 수 있지만 일상 영어에서는 드물어요. 기본 학습에서는 whoever, whatever, whichever를 우선 익혀 두세요.</div></div>
+        `
+      },
+      {
+        title: "관계대명사와 관계부사 구별",
+        subtitle: "where·when·why는 비슷해 보여도 관계대명사와 역할이 달라요.",
+        blocks: `
+          <div class="concept-block"><h3>1. 관계대명사 vs. 관계부사</h3><p>관계대명사는 관계사절 안에서 주어·목적어 등의 역할을 하지만, 관계부사는 장소·시간·이유를 나타내며 부사 역할을 합니다.</p></div>
+          <div class="table-wrap"><table><thead><tr><th>관계부사</th><th>선행사</th><th>바꾸어 생각할 표현</th><th>예문</th></tr></thead><tbody>
+          <tr><td><b>where</b></td><td>장소</td><td>in / at which</td><td>the cafe where we met</td></tr>
+          <tr><td><b>when</b></td><td>시간</td><td>on / at which</td><td>the day when we met</td></tr>
+          <tr><td><b>why</b></td><td>이유</td><td>for which</td><td>the reason why I left</td></tr>
+          </tbody></table></div>
+          <div class="example"><div class="en">This is the house <span class="hl">where</span> I grew up.</div><div class="ko">이곳은 내가 자란 집이에요. → I grew up <b>in</b> the house. 장소를 나타내는 부사 자리</div></div>
+          <div class="example"><div class="en">This is the house <span class="hl">which</span> I bought.</div><div class="ko">이곳은 내가 산 집이에요. → I bought the house. 목적어 자리가 비어 있으므로 관계대명사</div></div>
+          <div class="warning"><strong>핵심 차이:</strong> 관계사 뒤에 완전한 문장이 오고 장소·시간·이유를 부사로 설명하면 관계부사일 가능성이 높아요. 주어나 목적어 자리가 비어 있다면 관계대명사를 확인하세요.</div>
+        `
+      },
+      {
+        title: "자주 하는 실수와 최종 점검",
+        subtitle: "문장을 직접 만들 때 놓치기 쉬운 규칙을 정리해요.",
+        blocks: `
+          <div class="concept-block"><h3>1. 관계대명사 뒤의 동사 수 일치</h3><p>관계대명사절의 동사는 관계대명사가 아니라 <b>선행사</b>의 수에 맞춰요.</p></div>
+          <div class="example"><div class="en">The boy who <span class="hl">plays</span> soccer is my friend.</div><div class="ko">선행사 the boy가 단수이므로 plays</div></div>
+          <div class="example"><div class="en">The boys who <span class="hl">play</span> soccer are my friends.</div><div class="ko">선행사 the boys가 복수이므로 play</div></div>
+          <div class="concept-block"><h3>2. 알아두면 좋은 which의 추가 용법</h3><p>계속적 용법의 which는 바로 앞의 명사뿐 아니라 <b>앞 문장 전체의 내용</b>을 받아 설명할 수도 있어요.</p></div>
+          <div class="example"><div class="en">She missed the train, <span class="hl">which</span> made her late.</div><div class="ko">그녀는 기차를 놓쳤고, 그 일 때문에 늦었어요. → which는 기차를 놓친 상황 전체를 가리킴</div></div>
+          <div class="concept-block"><h3>3. 자주 하는 실수</h3><ul><li>선행사가 사람인데 which를 쓰기: 보통 who/that 사용</li><li>계속적 용법에서 that 사용하기: 콤마 뒤에는 who/whom/which 등 사용</li><li>주격 관계대명사 생략하기: 주어 역할이므로 생략 불가</li><li>whose 뒤에 명사를 쓰지 않기: whose + 명사 구조 기억</li><li>what 앞에 선행사를 또 쓰기: what 자체에 선행사 의미가 포함됨</li><li>전치사 바로 뒤에 that 쓰기: 전치사 + whom/which</li><li>최상급·the only·everything 등의 선행사 뒤에 that이 자주 쓰인다는 점 놓치기</li></ul></div>
+          <div class="concept-block"><h3>4. 관계대명사 문제 해결 4단계</h3><ol><li><b>선행사 찾기:</b> 사람인가, 사물·동물인가?</li><li><b>빈자리 찾기:</b> 관계사절 안에서 주어·목적어·소유 중 무엇이 필요한가?</li><li><b>용법 확인:</b> 콤마가 있는 계속적 용법인가, 제한적 용법인가?</li><li><b>생략·전치사 확인:</b> 목적격 생략이 가능한 자리인가? 전치사가 관계대명사 앞에 있는가?</li></ol></div>
+          <div class="tip"><span>🌟</span><div><b>마지막 암기 카드</b><br/>사람 주격 who / 사람 목적격 whom(일상에서는 who도 가능) / 소유격 whose / 사물 주·목격 which / 제한적 용법에서 사람·사물 주·목격 that / 선행사 포함 what</div></div>
+        `
+      }
+    ];
+
+    // ------------------------------------------------------------
+    // 퀴즈 데이터: 각 문항은 한 번에 하나씩 출제되며, 제출 후 해설을 보여줍니다.
+    // ------------------------------------------------------------
+    const questions = [
+      { id:1, module:0, title:"관계대명사의 역할", prompt:"다음 문장에서 관계대명사절은 어떤 역할을 할까요?", sentence:"I have a friend who loves music.", options:["주어 I를 설명한다","명사 a friend를 설명한다","동사 have를 설명한다","문장 전체의 시제를 나타낸다"], answer:1, explanation:"who loves music은 선행사 a friend가 어떤 친구인지 설명하는 관계대명사절입니다. who는 그 절 안에서 loves의 주어 역할도 해요.", wrong:"관계대명사절은 보통 바로 앞의 선행사를 수식합니다. 문장 전체의 시제나 주절의 동사를 설명하는 말은 아니에요.", concept:"관계대명사란? · 선행사와 관계대명사절", hint:"who 바로 앞에 있는 명사를 찾아보세요." },
+      { id:2, module:1, title:"사람을 설명하는 주격", prompt:"빈칸에 들어갈 가장 알맞은 관계대명사를 고르세요.", sentence:"The woman _____ teaches English is from Canada.", options:["who","which","whose","whom"], answer:0, explanation:"선행사 The woman은 사람이고, 빈칸 뒤의 teaches는 동사입니다. 관계대명사가 teaches의 주어이므로 주격 who가 알맞아요.", wrong:"which는 주로 사물·동물, whose는 소유격, whom은 목적격입니다. 여기서는 주어 역할이 필요해요.", concept:"관계대명사의 종류 · 주격", hint:"빈칸 뒤에 동사가 바로 나오며, 그 동작을 하는 사람이 필요해요." },
+      { id:3, module:1, title:"사물을 설명하는 목적격", prompt:"빈칸에 들어갈 가장 알맞은 관계대명사를 고르세요.", sentence:"This is the camera _____ I bought yesterday.", options:["who","which","whose","where"], answer:1, explanation:"선행사 the camera는 사물입니다. I bought 뒤에는 목적어 자리가 비어 있으므로 목적격 which가 알맞아요. 제한적 용법이라 that도 가능하지만 선택지에는 없습니다.", wrong:"who는 사람, whose는 소유, where는 장소를 부사로 나타낼 때 사용합니다. 여기서는 bought의 목적어가 필요해요.", concept:"관계대명사의 종류 · 목적격", hint:"I bought 뒤에 '무엇을?'에 해당하는 목적어가 빠져 있어요." },
+      { id:4, module:1, title:"소유격 whose", prompt:"빈칸에 들어갈 알맞은 표현을 고르세요.", sentence:"I know a boy _____ mother is a famous singer.", options:["who","whom","whose","which"], answer:2, explanation:"빈칸 뒤에 명사 mother가 오며 '~의 어머니'라는 소유 관계가 필요합니다. 따라서 whose + 명사 구조를 써요.", wrong:"who는 주격, whom은 목적격, which는 사물의 주격·목적격입니다. 소유를 나타내려면 whose가 필요해요.", concept:"주격·목적격·소유격 구별 · whose + 명사", hint:"빈칸 뒤에 명사가 바로 나옵니다. '~의'라는 뜻을 떠올려 보세요." },
+      { id:5, module:2, title:"목적격 whom", prompt:"격식을 갖춘 문어체에서 빈칸에 들어갈 가장 알맞은 표현을 고르세요.", sentence:"The professor to _____ I sent the email replied quickly.", options:["who","whom","whose","that"], answer:1, explanation:"전치사 to가 관계대명사 앞에 있으므로 사람을 나타내는 목적격 whom을 씁니다. 전치사 바로 뒤에는 that을 사용할 수 없어요.", wrong:"전치사 바로 뒤에서 사람을 목적격으로 나타낼 때는 whom을 씁니다. who는 주격 형태이고 that은 전치사 바로 뒤에 올 수 없어요.", concept:"who·whom·which·that 선택 · 전치사 + 관계대명사", hint:"전치사 to 바로 뒤에 놓이는 사람 목적격의 격식을 갖춘 형태를 생각하세요." },
+      { id:6, module:2, title:"선행사가 사물일 때", prompt:"다음 문장의 빈칸에 들어갈 수 있는 표현을 고르세요.", sentence:"The app _____ helps me study is free.", options:["who","whom","which","whose"], answer:2, explanation:"선행사 the app은 사물이고, 관계대명사절에서 helps의 주어가 필요하므로 주격 which가 알맞습니다. 제한적 용법에서는 that도 가능해요.", wrong:"who와 whom은 사람을 가리키고, whose는 소유를 나타냅니다. 사물의 주격 관계대명사는 which를 사용할 수 있어요.", concept:"관계대명사의 종류 · 사물의 주격", hint:"선행사는 앱이고, 빈칸 뒤 동사 helps의 주어가 필요합니다." },
+      { id:7, module:3, title:"사람 목적격의 일상 표현", prompt:"일상 회화에서 자연스럽게 쓸 수 있는 문장을 고르세요.", sentence:"The friend _____ I met yesterday is funny.", options:["which","who","whose","where"], answer:1, explanation:"선행사는 사람이고 I met 뒤에 목적어가 빠져 있어요. 목적격 who는 일상적인 영어에서 자연스럽게 쓰입니다. whom이나 that도 가능하고, 제한적 용법이므로 생략도 가능해요.", wrong:"which는 사물, whose는 소유, where는 장소를 나타내는 관계부사입니다. 사람 목적격을 나타내는 who가 알맞아요.", concept:"who·whom·which·that 선택 · 사람 목적격", hint:"일상 회화에서는 사람 목적격으로 whom보다 자주 쓰이는 형태가 있어요." },
+      { id:8, module:2, title:"관계대명사 뒤의 빈자리", prompt:"밑줄 친 관계대명사의 문장 성분을 고르세요.", sentence:"The book that I borrowed was interesting.\n(that이 관계대명사절 안에서 하는 역할)", options:["주어","목적어","소유격 한정사","장소 부사"], answer:1, explanation:"관계대명사절은 I borrowed (the book) 구조예요. I가 주어, borrowed가 동사이고 목적어 자리가 비어 있으므로 that은 목적어 역할을 합니다.", wrong:"I가 이미 주어이고 borrowed가 동사입니다. 빌린 대상인 the book 자리를 that이 대신하므로 목적어예요.", concept:"주격·목적격·소유격 구별 · 목적격 찾기", hint:"I borrowed 뒤에 원래 들어갈 명사를 생각해 보세요." },
+      { id:9, module:4, title:"계속적 용법의 관계대명사", prompt:"콤마를 사용한 계속적 용법에 알맞은 문장을 고르세요.", sentence:"My aunt, _____ lives in Jeju, is a photographer.", options:["that","who","what","whose"], answer:1, explanation:"콤마 뒤에서 추가 정보를 제공하는 계속적 용법입니다. 선행사 My aunt는 사람이므로 who를 씁니다. 계속적 용법에서는 that을 사용할 수 없어요.", wrong:"that은 계속적 용법에서 사용할 수 없고, what은 선행사를 포함하는 표현입니다. 소유 관계도 아니므로 whose는 맞지 않아요.", concept:"제한적 용법과 계속적 용법 · that의 제한", hint:"콤마가 있으므로 추가 정보를 덧붙이는 계속적 용법입니다." },
+      { id:10, module:4, title:"콤마와 의미", prompt:"다음 문장의 의미로 가장 알맞은 것을 고르세요.", sentence:"My parents, who live in Daejeon, love hiking.", options:["대전에 사는 부모님만 등산을 좋아한다","내 부모님은 대전에 살며, 등산을 좋아한다","부모님이 대전에 살지 않는다는 뜻이다","부모님 중 한 명만 등산을 좋아한다"], answer:1, explanation:"콤마가 있는 계속적 용법은 이미 정해진 My parents에 추가 정보를 덧붙입니다. 부모님이 대전에 산다는 설명과 등산을 좋아한다는 주절의 내용을 전달해요.", wrong:"계속적 용법은 선행사를 특정하는 제한적 정보가 아니라 추가 정보입니다. 콤마 뒤 절만으로 부모님의 범위를 좁히지 않아요.", concept:"제한적 용법과 계속적 용법 · 콤마의 의미", hint:"콤마가 있는 관계대명사절은 이미 정해진 대상에 대한 부가 설명이에요." },
+      { id:11, module:5, title:"목적격 관계대명사 생략", prompt:"관계대명사를 생략해도 문법적으로 자연스러운 문장을 고르세요.", sentence:"어떤 문장에서 관계대명사를 생략할 수 있을까요?", options:["The boy who lives here is kind.","The cake that she made was delicious.","My sister, who is a nurse, lives nearby.","The dog which is barking is mine."], answer:1, explanation:"that은 she made의 목적어 역할입니다. 제한적 용법의 목적격 관계대명사는 생략할 수 있어요: The cake she made was delicious.", wrong:"A와 D의 관계대명사는 관계절의 주어이므로 생략할 수 없습니다. C는 계속적 용법이라 관계대명사를 생략할 수 없어요.", concept:"관계대명사의 생략 · 목적격 생략", hint:"관계대명사절 안에 주어와 동사가 이미 갖춰져 있는 문장을 찾아보세요." },
+      { id:12, module:5, title:"주격 관계대명사 생략", prompt:"다음 문장에서 생략할 수 없는 관계대명사를 고르세요.", sentence:"The student _____ won the contest is my cousin.", options:["who","whom","that (목적격)","관계대명사는 항상 생략 가능"], answer:0, explanation:"who는 관계대명사절에서 won의 주어 역할을 합니다. 주격 관계대명사는 생략할 수 없어요. 이 문장에서는 that도 주격으로 쓸 수 있지만, 제시된 선택지 중 주격 형태는 who입니다.", wrong:"주격 관계대명사는 관계절의 주어이므로 생략할 수 없습니다. 목적격만 제한적 용법에서 생략할 수 있어요.", concept:"관계대명사의 생략 · 주격 생략 불가", hint:"누가 대회에서 우승했는지 나타내는 관계절의 주어가 필요합니다." },
+      { id:13, module:5, title:"생략 가능 여부 판단", prompt:"다음 중 괄호 속 관계대명사를 생략할 수 없는 문장을 고르세요.", sentence:"", options:["The movie (that) we watched was great.","The woman (whom) I called answered.","The man (who) called me was polite.","The jacket (which) she bought is blue."], answer:2, explanation:"who는 called의 주어입니다. 주격 관계대명사는 생략할 수 없으므로 The man who called me에서 who를 빼면 안 돼요.", wrong:"A, B, D의 관계대명사는 각각 watched, called, bought의 목적어 역할을 하므로 제한적 용법에서 생략할 수 있습니다.", concept:"관계대명사의 생략 · 주격과 목적격 판별", hint:"관계대명사 뒤에 별도의 주어가 있는지 살펴보세요." },
+      { id:14, module:6, title:"전치사 + whom", prompt:"문법적으로 올바른 표현을 고르세요.", sentence:"그녀가 이야기했던 남자", options:["the man to that she spoke","the man to whom she spoke","the man to who she spoke","the man to whose she spoke"], answer:1, explanation:"전치사 to를 관계대명사 앞에 두는 구조에서는 사람 목적격 whom을 씁니다. 따라서 the man to whom she spoke가 맞아요.", wrong:"전치사 바로 뒤에는 that이나 주격 who를 쓰지 않습니다. whose는 뒤에 소유 대상 명사가 와야 하므로 이 구조에 맞지 않아요.", concept:"전치사 + 관계대명사 · whom", hint:"전치사를 관계대명사 앞에 둘 때는 사람 목적격의 격식을 갖춘 형태가 필요합니다." },
+      { id:15, module:6, title:"전치사 뒤 that 금지", prompt:"다음 중 문법적으로 올바른 문장을 고르세요.", sentence:"", options:["The topic about that we talked was useful.","The topic about which we talked was useful.","The topic about who we talked was useful.","The topic about whose we talked was useful."], answer:1, explanation:"사물을 나타내는 선행사 topic 뒤에서 전치사 about을 관계대명사 앞으로 이동하면 about which를 씁니다. 전치사 바로 뒤에 that은 올 수 없어요.", wrong:"전치사 + 관계대명사 구조에서 사물은 which, 사람은 whom을 씁니다. about that은 표준 문법에서 사용할 수 없어요.", concept:"전치사 + 관계대명사 · which와 that", hint:"전치사 about 바로 다음에 올 수 있는 사물 목적격 관계대명사를 생각하세요." },
+      { id:16, module:7, title:"what의 의미", prompt:"빈칸에 들어갈 가장 알맞은 표현을 고르세요.", sentence:"_____ she said surprised everyone.", options:["Which","What","Who","Whose"], answer:1, explanation:"What she said는 '그녀가 말한 것'이라는 뜻으로, what 자체가 선행사(the thing)와 관계대명사의 의미를 포함합니다. 문장 전체에서 주어 역할을 해요.", wrong:"which는 보통 앞에 선행사가 필요하고, who는 사람, whose는 소유를 나타냅니다. 여기서는 '그녀가 말한 것'이라는 의미의 what이 알맞아요.", concept:"what과 복합관계대명사 · what = the thing(s) that", hint:"앞에 별도의 선행사가 없이 '~한 것'이라는 뜻을 만들 수 있는 표현이에요." },
+      { id:17, module:7, title:"what 앞의 선행사", prompt:"다음 중 문법적으로 올바른 문장을 고르세요.", sentence:"", options:["I like the thing what you made.","I like what you made.","I like what thing you made.","I like the cake what you made."], answer:1, explanation:"what은 'the thing(s) that'의 의미를 포함하므로 앞에 the thing이나 the cake 같은 별도의 선행사를 쓰지 않습니다. 따라서 I like what you made가 맞아요.", wrong:"what 앞에 별도의 선행사를 붙이면 의미가 중복되는 구조가 됩니다. 선행사를 쓰고 싶다면 the cake which/that you made처럼 표현하세요.", concept:"what과 복합관계대명사 · 선행사 포함 what", hint:"what 안에 이미 '것'이라는 선행사의 의미가 포함되어 있어요." },
+      { id:18, module:7, title:"복합관계대명사 whoever", prompt:"빈칸에 들어갈 가장 알맞은 표현을 고르세요.", sentence:"_____ wants to join the club is welcome.", options:["Whoever","Whichever","Whatever","Whose"], answer:0, explanation:"Whoever는 '누구든지, ~하는 사람은 누구나'라는 뜻입니다. 여기서는 클럽에 가입하고 싶은 사람은 누구나 환영한다는 의미예요.", wrong:"whichever는 정해진 범위 중 어느 것이든, whatever는 무엇이든, whose는 소유격입니다. 사람을 포괄적으로 가리키는 whoever가 맞아요.", concept:"what과 복합관계대명사 · whoever", hint:"가입하려는 대상은 사물이 아니라 사람입니다." },
+      { id:19, module:8, title:"관계부사 where", prompt:"빈칸에 들어갈 가장 알맞은 표현을 고르세요.", sentence:"This is the restaurant _____ we had dinner.", options:["which","who","where","whose"], answer:2, explanation:"we had dinner는 주어와 동사가 갖춰진 절이고, 식당이라는 장소에서 식사했다는 부사 정보가 필요합니다. 따라서 장소를 나타내는 관계부사 where가 자연스러워요.", wrong:"which를 쓰려면 절 안에서 목적어나 주어 자리가 비어 있어야 합니다. 여기서는 had dinner가 목적어 없이도 완전하고 장소 정보가 필요해요.", concept:"관계대명사와 관계부사 구별 · where", hint:"we had dinner는 완전한 절이고, 빠진 것은 장소를 나타내는 정보입니다." },
+      { id:20, module:8, title:"관계대명사 which", prompt:"빈칸에 들어갈 가장 알맞은 표현을 고르세요.", sentence:"This is the restaurant _____ my family recommended.", options:["where","which","when","why"], answer:1, explanation:"my family recommended (the restaurant)처럼 recommended의 목적어 자리가 비어 있습니다. 사물인 restaurant를 대신하는 목적격 관계대명사 which가 맞아요.", wrong:"where는 장소 부사 역할을 하고, when은 시간, why는 이유를 나타냅니다. 이 문장에는 동사의 목적어가 필요하므로 which를 씁니다.", concept:"관계대명사와 관계부사 구별 · which와 where", hint:"my family recommended 뒤에 '무엇을?'에 해당하는 목적어가 빠져 있어요." },
+      { id:21, module:9, title:"선행사와 동사의 수 일치", prompt:"빈칸에 들어갈 알맞은 동사 형태를 고르세요.", sentence:"The students who _____ in the library are my classmates.", options:["studies","study","studying","is studying"], answer:1, explanation:"관계대명사절의 동사는 선행사 students에 수를 일치시킵니다. students는 복수이므로 study를 씁니다.", wrong:"studies는 3인칭 단수, is studying은 단수 주어와 어울립니다. 복수 선행사 students에 맞춰 study를 사용해야 해요.", concept:"자주 하는 실수 · 선행사와 동사의 수 일치", hint:"who가 가리키는 선행사 students가 단수인지 복수인지 확인하세요." },
+      { id:22, module:9, title:"whose는 사물에도 사용 가능", prompt:"다음 중 문법적으로 올바른 문장을 고르세요.", sentence:"", options:["I saw a house whose roof was blue.","I saw a house who's roof was blue.","I saw a house which roof was blue.","I saw a house whom roof was blue."], answer:0, explanation:"whose는 사람뿐 아니라 사물의 소유 관계도 나타낼 수 있습니다. 집의 지붕이라는 소유 관계이므로 whose roof가 맞아요. who's는 who is 또는 who has의 축약형입니다.", wrong:"which는 이 구조에서 바로 명사를 이끌어 소유를 나타내지 못하고, whom은 사람 목적격입니다. who's는 소유격 whose와 다른 표현이에요.", concept:"주격·목적격·소유격 구별 · 사물의 whose", hint:"'집의 지붕'처럼 사물의 소유 관계를 나타내는 표현을 찾아보세요." },
+      { id:23, module:9, title:"틀린 문장 고치기", prompt:"다음 문장의 밑줄 친 부분을 바르게 고친 것을 고르세요.", sentence:"The laptop, that I bought last year, still works well.", options:["The laptop, which I bought last year, still works well.","The laptop, who I bought last year, still works well.","The laptop, whose I bought last year, still works well.","The laptop, what I bought last year, still works well."], answer:0, explanation:"콤마가 있는 계속적 용법에서는 that을 사용할 수 없습니다. 선행사가 사물인 laptop이므로 which로 바꾸면 맞아요.", wrong:"who는 사람, whose는 소유, what은 선행사를 포함합니다. 여기서는 사물을 설명하는 계속적 용법이므로 which가 필요합니다.", concept:"계속적 용법 · that 사용 불가", hint:"콤마가 있는 문장에서는 that을 피하고, 선행사 laptop에 맞는 관계대명사를 골라야 해요." },
+      { id:24, module:9, title:"종합 적용", prompt:"관계대명사의 종류·용법·구조를 모두 고려할 때 가장 자연스러운 문장을 고르세요.", sentence:"", options:["The girl which lives next door is my friend.","The girl who lives next door is my friend.","The girl whose lives next door is my friend.","The girl whom lives next door is my friend."], answer:1, explanation:"선행사 the girl은 사람이고, 관계대명사는 lives의 주어 역할을 하므로 주격 who가 알맞습니다. whom은 목적격, whose는 소유격, which는 주로 사물·동물에 사용합니다.", wrong:"이 문장에는 관계절의 주어가 필요합니다. 사람 주격은 who를 사용하며, which는 사물·동물, whom은 목적격, whose는 소유격입니다.", concept:"관계대명사 선택 종합 · 선행사 + 문장 성분", hint:"선행사는 사람이고, 관계절 안에서 lives의 주어가 필요합니다." },
+      { id:25, module:3, title:"that을 선호하는 선행사", prompt:"일반적으로 가장 자연스러운 관계대명사 선택을 고르세요.", sentence:"Everything _____ you told me was helpful.", options:["who","that","where","whose"], answer:1, explanation:"everything처럼 의미가 포괄적인 선행사 뒤에서는 that을 자주 사용합니다. 문장에서는 that이 told의 목적어 역할을 해요.", wrong:"who는 사람, where는 장소 부사, whose는 소유격입니다. everything과 함께는 that이 자연스러운 선택입니다.", concept:"who·whom·which·that 선택 · that을 선호하는 경우", hint:"everything, anything, nothing 같은 포괄적인 표현 뒤에서 자주 쓰이는 관계대명사를 떠올리세요." },
+      { id:26, module:9, title:"앞 문장 전체를 받는 which", prompt:"빈칸에 들어갈 알맞은 관계대명사를 고르세요.", sentence:"He forgot his passport, _____ caused a serious problem.", options:["that","which","who","whose"], answer:1, explanation:"콤마 뒤의 계속적 용법에서 which는 앞의 명사뿐 아니라 앞 문장 전체의 내용을 받을 수 있습니다. 여기서는 여권을 잊어버린 일이 문제를 일으켰다는 뜻이에요.", wrong:"콤마가 있는 계속적 용법에서는 that을 쓸 수 없습니다. who는 사람, whose는 소유를 나타내므로 앞 상황 전체를 받는 which가 맞아요.", concept:"자주 하는 실수와 최종 점검 · 앞 문장 전체를 받는 which", hint:"콤마 뒤에서 앞의 사건 전체를 가리켜 결과를 덧붙이고 있어요." }
+    ];
+
+    let currentModule = 0;
+    let completedModules = new Set();
+    let quizList = [...questions];
+    let currentQuestion = 0;
+    let selectedOption = null;
+    let isAnswered = false;
+    let results = [];
+    let lastWrongItems = [];
+
+    const $ = (id) => document.getElementById(id);
+    const screens = ["coverScreen", "studyScreen", "quizScreen", "resultScreen"];
+    function showScreen(screenId) {
+      screens.forEach(id => $(id).classList.toggle("active", id === screenId));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function toast(message) {
+      const el = $("toast"); el.textContent = message; el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1800);
+    }
+    function renderModuleNav() {
+      const sidebar = $("moduleSidebar");
+      sidebar.innerHTML = '<div class="sidebar-title">LEARNING MODULES</div>';
+      modules.forEach((module, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `module-nav ${index === currentModule ? "active" : ""} ${completedModules.has(index) ? "done" : ""}`;
+        btn.innerHTML = `<span class="module-number">${completedModules.has(index) ? "✓" : String(index+1).padStart(2,"0")}</span><span>${module.title}</span>`;
+        btn.addEventListener("click", () => { currentModule = index; renderModule(); });
+        sidebar.appendChild(btn);
+      });
+    }
+    function renderModule() {
+      const module = modules[currentModule];
+      $("moduleProgressText").textContent = `${currentModule + 1} / ${modules.length}`;
+      $("moduleProgress").style.width = `${((currentModule + 1) / modules.length) * 100}%`;
+      renderModuleNav();
+      $("modulePanel").innerHTML = `
+        <div class="module-kicker">PART ${String(currentModule+1).padStart(2,"0")} · CONCEPT GUIDE</div>
+        <h2>${module.title}</h2>
+        <p class="module-lead">${module.subtitle}</p>
+        ${module.blocks}
+        <div class="module-footer">
+          <button class="secondary-btn" id="modulePrev" ${currentModule === 0 ? "disabled" : ""}>← 이전 파트</button>
+          <div class="right">
+            <button class="secondary-btn" id="moduleDone">이해했어요 ✓</button>
+            ${currentModule === modules.length-1 ? '<button class="primary-btn" id="startQuizFromModule">퀴즈 시작 →</button>' : '<button class="primary-btn" id="moduleNext">다음 파트 →</button>'}
+          </div>
+        </div>`;
+      $("modulePrev").addEventListener("click", () => { if(currentModule>0){currentModule--;renderModule();} });
+      $("moduleDone").addEventListener("click", () => { completedModules.add(currentModule); renderModuleNav(); toast("학습 완료로 표시했어요!"); });
+      if (currentModule < modules.length-1) {
+        $("moduleNext").addEventListener("click", () => { completedModules.add(currentModule); currentModule++; renderModule(); });
+      } else {
+        $("startQuizFromModule").addEventListener("click", startQuiz);
+      }
+    }
+    function startLearning() { showScreen("studyScreen"); renderModule(); }
+    function startQuiz() {
+      quizList = [...questions]; currentQuestion = 0; selectedOption = null; isAnswered = false; results = [];
+      showScreen("quizScreen"); renderQuestion();
+    }
+    function renderQuestion() {
+      const q = quizList[currentQuestion];
+      selectedOption = null; isAnswered = false;
+      const pct = ((currentQuestion) / quizList.length) * 100;
+      $("quizProgressText").textContent = `${currentQuestion + 1} / ${quizList.length}`;
+      $("quizProgress").style.width = `${Math.max(4, pct)}%`;
+      const sentence = q.sentence ? `<div class="question-sentence">${q.sentence.replace(/\n/g,"<br>")}</div>` : "";
+      const optionHtml = q.options.map((opt, index) => `<button type="button" class="option" data-option="${index}"><span class="option-key">${String.fromCharCode(65+index)}</span><span>${opt}</span></button>`).join("");
+      $("quizCard").innerHTML = `
+        <div class="quiz-topline"><span>QUESTION ${String(currentQuestion+1).padStart(2,"0")}</span><span class="quiz-tag">${q.title}</span></div>
+        <h2>${q.prompt}</h2>
+        <p class="question-instruction">가장 알맞은 답 하나를 선택한 뒤 정답을 확인하세요.</p>
+        ${sentence}
+        <div class="options">${optionHtml}</div>
+        <button class="hint-toggle" id="hintToggle" type="button">💡 힌트 보기</button>
+        <div class="hint-box" id="hintBox">${q.hint}</div>
+        <div class="quiz-actions"><span style="font-size:13px;color:#718196">선택한 답은 제출 전까지 변경할 수 있어요.</span><button class="primary-btn" id="submitAnswer" type="button" disabled>정답 확인하기</button></div>
+        <div class="feedback" id="answerFeedback"></div>`;
+      document.querySelectorAll(".option").forEach(btn => btn.addEventListener("click", () => selectOption(Number(btn.dataset.option))));
+      $("hintToggle").addEventListener("click", () => { $("hintBox").classList.toggle("show"); $("hintToggle").textContent = $("hintBox").classList.contains("show") ? "힌트 닫기" : "💡 힌트 보기"; });
+      $("submitAnswer").addEventListener("click", submitAnswer);
+    }
+    function selectOption(index) {
+      if (isAnswered) return;
+      selectedOption = index;
+      document.querySelectorAll(".option").forEach((btn, i) => btn.classList.toggle("selected", i === index));
+      $("submitAnswer").disabled = false;
+    }
+    function submitAnswer() {
+      if (selectedOption === null || isAnswered) return;
+      isAnswered = true;
+      const q = quizList[currentQuestion];
+      const correct = selectedOption === q.answer;
+      results.push({ id:q.id, correct, selected:selectedOption, answer:q.answer, question:q });
+      document.querySelectorAll(".option").forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.answer) btn.classList.add("correct");
+        else if (i === selectedOption) btn.classList.add("incorrect");
+      });
+      const feedback = $("answerFeedback");
+      feedback.className = `feedback show ${correct ? "good" : "bad"}`;
+      const selectedExplanation = correct ? q.explanation : q.wrong;
+      feedback.innerHTML = `
+        <div class="feedback-title">${correct ? "✓ 정답이에요!" : "✕ 아쉬워요. 다시 확인해 봐요."}</div>
+        <div class="answer-line"><b>정답:</b> ${String.fromCharCode(65+q.answer)}. ${q.options[q.answer]}</div>
+        <p>${q.explanation}</p>
+        ${correct ? "" : `<p style="font-size:14px;color:#8b4b4b"><b>선택한 답을 다시 살펴보면:</b> ${selectedExplanation}</p>`}
+        <div class="related-concept"><strong>함께 복습할 개념</strong><br/>${q.concept}<br/><span style="color:#687b8f">${modules[q.module].subtitle}</span></div>
+        <div class="quiz-actions"><span style="font-size:13px;color:#718196">${correct ? "개념을 잘 적용했어요." : "정답과 개념을 연결해 기억해 보세요."}</span><button class="primary-btn" id="nextQuestion" type="button">${currentQuestion === quizList.length-1 ? "최종 결과 보기 →" : "다음 문제 →"}</button></div>`;
+      $("submitAnswer").disabled = true;
+      $("submitAnswer").textContent = "확인 완료";
+      $("nextQuestion").addEventListener("click", () => {
+        if (currentQuestion < quizList.length-1) { currentQuestion++; renderQuestion(); }
+        else showResults();
+      });
+      feedback.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    }
+    function showResults() {
+      const total = results.length;
+      const correct = results.filter(r => r.correct).length;
+      const wrong = results.filter(r => !r.correct);
+      const score = Math.round((correct / total) * 100);
+      $("scoreCircle").textContent = `${score}%`;
+      $("correctStat").textContent = correct;
+      $("wrongStat").textContent = wrong.length;
+      $("totalStat").textContent = total;
+      let title, message, feedback;
+      if (score >= 90) { title = "완벽에 가까워요!"; message = "관계대명사의 원리를 잘 이해하고 문장에 적용했어요."; feedback = "아주 훌륭해요! 이제 관계대명사를 사용해 사람과 사물을 구체적으로 설명하는 문장을 직접 만들어 보세요. 특히 실제 글쓰기에서 제한적·계속적 용법을 구별해 사용하면 좋아요."; }
+      else if (score >= 75) { title = "탄탄하게 이해했어요!"; message = "핵심 원리를 잘 익혔어요. 일부 개념만 더 확인해 봐요."; feedback = "전체적인 이해도가 좋아요. 틀린 문제에 표시된 개념을 다시 읽고, 선행사와 관계대명사절 안의 빈자리를 찾는 연습을 더 해보세요."; }
+      else if (score >= 50) { title = "기초를 다지는 중이에요!"; message = "개념을 다시 연결하면 훨씬 더 잘할 수 있어요."; feedback = "관계대명사의 종류를 단순 암기하기보다 선행사가 무엇인지, 관계절 안에서 어떤 역할이 필요한지 순서대로 판단해 보세요. 아래 복습 파트를 먼저 확인한 후 오답을 다시 풀어보면 좋아요."; }
+      else { title = "다시 시작하면 돼요!"; message = "처음부터 차근차근 익히면 충분히 이해할 수 있어요."; feedback = "괜찮아요. 관계대명사는 한 번에 외우기보다 구조를 보는 연습이 중요해요. 개념 파트 1~6을 천천히 읽고, 예문에서 선행사와 빈자리를 표시해 보세요."; }
+      $("resultTitle").textContent = title;
+      $("resultMessage").textContent = message;
+      $("studyFeedback").textContent = feedback;
+      const weakModuleIds = [...new Set(wrong.map(r => r.question.module))];
+      const weak = $("weakConcepts"); weak.innerHTML = "";
+      if (weakModuleIds.length === 0) weak.innerHTML = '<div class="review-item"><span>모든 문항을 맞혔어요. 개념을 실제 문장 만들기에 활용해 보세요!</span></div>';
+      else weakModuleIds.forEach(index => {
+        const item = document.createElement("div"); item.className = "review-item";
+        item.innerHTML = `<span><b>PART ${index+1}.</b> ${modules[index].title}</span><button type="button">개념 복습</button>`;
+        item.querySelector("button").addEventListener("click", () => { currentModule=index; showScreen("studyScreen"); renderModule(); });
+        weak.appendChild(item);
+      });
+      const wrongReview = $("wrongReview"); wrongReview.innerHTML = "";
+      lastWrongItems = wrong;
+      if (wrong.length === 0) wrongReview.innerHTML = '<div class="review-item"><span>틀린 문제가 없습니다. 정말 잘했어요!</span></div>';
+      else wrong.forEach(r => {
+        const item = document.createElement("div"); item.className = "review-item";
+        item.innerHTML = `<span><b>Q${r.id}.</b> ${r.question.title}</span><button type="button">정답·해설 보기</button>`;
+        item.querySelector("button").addEventListener("click", () => openReview(r));
+        wrongReview.appendChild(item);
+      });
+      $("retryWrong").disabled = wrong.length === 0;
+      $("retryWrong").style.opacity = wrong.length === 0 ? ".45" : "1";
+      showScreen("resultScreen");
+    }
+    function openReview(result) {
+      const q = result.question;
+      const detail = document.createElement("div");
+      detail.className = "review-box";
+      detail.innerHTML = `<h3>Q${q.id}. ${q.title}</h3><p>${q.prompt}</p>${q.sentence ? `<p class="question-sentence">${q.sentence.replace(/\n/g,"<br>")}</p>` : ""}<p><b>정답:</b> ${String.fromCharCode(65+q.answer)}. ${q.options[q.answer]}</p><p>${q.explanation}</p><p style="color:#63768a;font-size:14px"><b>관련 개념:</b> ${q.concept}</p>`;
+      const old = document.getElementById("reviewDetail"); if(old) old.remove();
+      detail.id = "reviewDetail";
+      $("wrongReview").after(detail);
+      detail.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+    function retryWrongOnly() {
+      if (!lastWrongItems.length) return;
+      quizList = lastWrongItems.map(r => r.question);
+      currentQuestion = 0; selectedOption = null; isAnswered = false; results = [];
+      showScreen("quizScreen"); renderQuestion();
+      toast("틀렸던 문제만 다시 시작합니다.");
+    }
+
+    $("startLearning").addEventListener("click", startLearning);
+    $("goStudyTop").addEventListener("click", startLearning);
+    $("goQuizTop").addEventListener("click", () => { if (quizList.length === questions.length && results.length === 0) startQuiz(); else showScreen("quizScreen"); });
+    $("restartAll").addEventListener("click", startQuiz);
+    $("retryWrong").addEventListener("click", retryWrongOnly);
+    $("backToConcepts").addEventListener("click", () => { currentModule = 0; startLearning(); });
+  </script>
+</body>
+</html>
